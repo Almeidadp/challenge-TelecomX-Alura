@@ -1,56 +1,83 @@
-# 📊 Projeto Telecom X – Análise de Churn de Clientes
+# Telecom X: análise exploratória da evasão de clientes (churn)
 
-Este projeto foi desenvolvido como parte de um desafio de análise de dados para a empresa fictícia **Telecom X**, que busca entender os principais fatores que levam à **evasão de clientes (churn)**. A análise foi feita utilizando Python e bibliotecas como Pandas, Seaborn e Matplotlib.
+[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Almeidadp/challenge-TelecomX-Alura/blob/main/TelecomX_BR.ipynb)
+![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-ETL%20e%20EDA-150458?logo=pandas&logoColor=white)
+![Licença](https://img.shields.io/badge/licença-MIT-lightgrey)
 
----
-
-## 🛠️ Etapas Realizadas
-
-1. **Extração dos Dados**
-   - Coleta dos dados via API (JSON hospedado no GitHub).
-   - Conversão e normalização em DataFrame com Pandas.
-
-2. **Transformação**
-   - Expansão de colunas compostas (dicionários).
-   - Conversão de tipos e tratamento de valores ausentes.
-   - Criação de novas features:
-     - `GrupoTenure` – agrupamento por tempo de contrato.
-     - `CobrancaDiaria` – valor mensal convertido para diário.
-     - `Idoso` e `NovoCliente` – perfis de risco.
-
-3. **Carga**
-   - Salvamento dos dados tratados em CSV.
-
-4. **Análise Exploratória**
-   - Visualização da distribuição de churn.
-   - Identificação de padrões por tempo de contrato, idade e cobrança mensal.
+Processo de ETL e análise exploratória para entender por que os clientes da Telecom X, operadora fictícia do
+desafio Alura ONE (Oracle Next Education), cancelam o serviço. Esta é a **etapa 1** do desafio; a base tratada
+aqui alimenta os modelos preditivos da [etapa 2](https://github.com/Almeidadp/Challenge_TelecomX_2).
 
 ---
 
-## 🔍 Principais Descobertas
+## Resumo dos resultados
 
-- **Clientes com menos de 12 meses** são os que mais cancelam.
-- **Idosos** e **clientes novos** têm maior propensão ao churn.
-- **Cobranças mensais mais altas** estão associadas a maior evasão.
+| Indicador | Valor |
+|---|---|
+| Registros recebidos da API | 7.256 |
+| Clientes com status de evasão informado | **7.032** |
+| Taxa de evasão | **26,6%** |
+| Evasão no 1º ano de contrato | **47,7%** |
+| Evasão em contratos mensais | **42,7%** (contra 2,8% nos de dois anos) |
 
----
+### Taxa de evasão por perfil
 
-## ✅ Estratégias Recomendadas
+| Variável | Grupo de maior evasão | Grupo de menor evasão |
+|---|---|---|
+| Tempo de contrato | 0–12 meses: 47,7% | mais de 60 meses: 6,6% |
+| Tipo de contrato | mensal: 42,7% | dois anos: 2,8% |
+| Forma de pagamento | boleto eletrônico (*electronic check*): 45,3% | cartão de crédito automático: 15,3% |
+| Internet | fibra óptica: 41,9% | sem internet: 7,4% |
+| Idade | idosos: 41,7% | não idosos: 23,7% |
 
-- Criar **programas de retenção nos primeiros 6 meses**.
-- Estimular contratos mais longos com **descontos progressivos**.
-- Oferecer **planos escalonáveis** para quem paga mais.
-- Criar suporte dedicado para **clientes idosos**.
+## Principais achados
 
----
+- **O risco se concentra no início do contrato**: quase metade dos clientes com até 12 meses cancela, e a evasão
+  cai de forma contínua com o tempo de casa.
+- **Contratos longos protegem**: no contrato mensal a evasão é 15 vezes maior do que no contrato de dois anos.
+- **Valor mensal pesa**: a mediana da cobrança mensal de quem cancelou foi de US$ 79,65, contra US$ 64,45 de quem
+  permaneceu.
+- **Idosos** e clientes de **fibra óptica** também cancelam mais que a média.
 
-## 🔮 Próximos Passos
+## Recomendações ao negócio
 
-- Desenvolver **modelos preditivos** com Machine Learning.
-- Calcular e analisar o **Lifetime Value** por perfil.
-- Aplicar **clusterização** para segmentação inteligente.
-- Construir **dashboards interativos** para monitoramento contínuo.
+- Programa de acompanhamento nos primeiros meses de contrato.
+- Incentivo à migração do plano mensal para contratos anuais (descontos progressivos).
+- Revisão de preço ou de pacote para clientes de cobrança mensal alta e de fibra óptica.
+- Atendimento dedicado a clientes idosos.
 
----
+## Metodologia
 
-Projeto desenvolvido com foco em transformar dados brutos em decisões estratégicas e ações de negócio para redução de churn na Telecom X.
+1. **Extração**: leitura dos dados em JSON hospedados no GitHub e conversão para DataFrame.
+2. **Transformação**: expansão das colunas aninhadas (dicionários), correção de tipos, tratamento de valores
+   vazios e duplicados, padronização de categorias.
+3. **Novas variáveis**: `GrupoTenure` (faixas de tempo de contrato), `CobrancaDiaria`, `Idoso` e `NovoCliente`.
+4. **Carga**: exportação da base tratada em CSV.
+5. **Análise exploratória**: distribuição do churn, comparação de variáveis numéricas e categóricas entre quem
+   cancelou e quem ficou, e matriz de correlação.
+
+## Tecnologias
+
+Python · pandas · NumPy · Matplotlib · Seaborn · Jupyter
+
+## Estrutura do repositório
+
+    challenge-TelecomX-Alura/
+    ├── TelecomX_BR.ipynb             notebook com ETL e análise exploratória
+    ├── dados_tratados_telecomX.csv   base tratada (saída do ETL)
+    ├── df.csv                        base intermediária
+    ├── LICENSE
+    └── README.md
+
+## Como reproduzir
+
+1. Abra o notebook no Colab pelo botão no topo desta página.
+2. Execute as células em ordem. Os dados de entrada são lidos direto do GitHub.
+
+## Autor
+
+**Danilo Pelaes de Almeida**<br>
+Biólogo (CRBio-02) · Mestre em Ciências Ambientais · Doutorando em Biodiversidade Tropical (UNIFAP)
+
+[LinkedIn](https://www.linkedin.com/in/danilo-almeida-00107b64) · [Currículo Lattes](https://busca-cv-lattes.cnpq.br/curriculo/6018543704629753) · danilopelaes@gmail.com
